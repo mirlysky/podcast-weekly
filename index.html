@@ -47,6 +47,9 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
 .workout-tables th{color:var(--muted);font-size:14px}
 .workout-tables caption{text-align:left;font-weight:650;padding:8px 0 5px}
 #workout-body dd{font-size:clamp(15px,3.8vw,26px)}
+.discovery{margin:22px 0;padding:18px;border-radius:15px;background:#e7efe8;color:#233e35}
+.discovery h2{font-size:21px;margin:0 0 5px}.discovery p{font-size:14px}
+#topics{display:flex;gap:7px;flex-wrap:wrap}#topics span{background:#fff;border-radius:20px;padding:4px 10px;margin-top:10px;font-size:14px}
 </style>
 <main>
 <header><h1>耳边档案</h1><p>每周五档小宇宙播客</p></header>
@@ -60,6 +63,10 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
 <div class="controls"><label for="week">往期推荐</label><select id="week" disabled></select></div>
 <p id="status" role="status"></p>
 <div id="episodes" role="region" tabindex="0" aria-label="推荐单集，可横向滚动"></div>
+</section>
+<section class="discovery" aria-labelledby="discovery-title">
+<h2 id="discovery-title">本周 New · 新兴趣</h2>
+<p id="discovery-summary" role="status">正在加载…</p><div id="topics"></div>
 </section>
 <section class="stats" aria-labelledby="stats-title">
 <h2 class="section-title" id="stats-title">累计收听统计</h2>
@@ -101,9 +108,32 @@ async function getJSON(path) {
   return response.json();
 }
 
+let weeklyInterests;
+function showInterests(date) {
+  document.querySelector('#discovery-title').textContent = date === editions[0] ? '本周 New · 新兴趣' : '那周的新兴趣';
+  const info = weeklyInterests?.[date];
+  const summary = document.querySelector('#discovery-summary');
+  const tags = document.querySelector('#topics');
+  tags.replaceChildren();
+  if (!info) {
+    summary.textContent = weeklyInterests === undefined ? '正在加载…' : '这期暂无新兴趣数据。';
+    return;
+  }
+  if (!info.new_shows) {
+    summary.textContent = info.added ? '这批新增记录都来自以前听过的节目。' : '这期没有新增归档记录。';
+    return;
+  }
+  summary.textContent = '新增归档里有 ' + info.new_shows + ' 档首次出现的播客。';
+  for (const topic of info.topics) {
+    const tag = document.createElement('span');
+    tag.textContent = topic;
+    tags.append(tag);
+  }
+}
 async function show() {
   const date = editions.includes(week.value) ? week.value : editions[0];
   if (!date) return;
+  showInterests(date);
   const id = ++request;
   status.textContent = '正在加载…';
   episodes.replaceChildren();
@@ -157,6 +187,8 @@ async function initialize() {
 async function showStats() {
   try {
     const stats = await getJSON('./stats.json');
+    weeklyInterests = stats.weekly_interests || {};
+    if (week.value) showInterests(week.value);
     const format = new Intl.NumberFormat('zh-CN');
     document.querySelector('#episode-count').textContent = format.format(stats.episodes);
     document.querySelector('#podcast-count').textContent = format.format(stats.podcasts);
@@ -178,6 +210,8 @@ async function showStats() {
     }
     document.querySelector('#stats-body').hidden = false;
   } catch {
+    weeklyInterests = null;
+    if (week.value) showInterests(week.value);
     document.querySelector('#stats-status').textContent = '统计暂时无法加载。';
   }
 }
