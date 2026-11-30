@@ -2,67 +2,27 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f2f8">
+<meta name="theme-color" content="#f3f3ed">
 <title>耳边档案 · 播客与运动统计</title>
 <style>
-:root{color-scheme:light;--bg:#f5f2f8;--ink:#291f37;--muted:#655b70;--line:#e4dced;--accent:#58368a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
-main{width:min(100% - 32px,680px);margin:clamp(24px,7vw,64px) auto}
-h1,h2,p{margin:0}
-h1{font-size:clamp(36px,8vw,58px);line-height:1.15;letter-spacing:-.055em}
-header p{margin:6px 0 22px;color:var(--muted)}
-.controls{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-label{font-size:14px;color:var(--muted)}
-select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;padding:5px 12px}
-#status:empty{display:none}
-#status{margin-bottom:12px;color:var(--muted)}
-#episodes{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,260px);gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:3px 3px 12px;scrollbar-color:#b395d5 transparent}
-#episodes:focus-visible{outline-offset:0}
-.card{scroll-snap-align:start}
-.section-title{margin:0 0 10px;font-size:21px}
-.stats{margin-top:28px}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
-.metrics div,.ranking{background:white;border:1px solid var(--line);border-radius:14px;padding:12px}
-.metrics dt,.rank-row span:last-child{font-size:13px;color:var(--muted)}
-.metrics dd{margin:0;font-size:clamp(20px,5vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
-.ranking h3{margin:0 0 8px;font-size:16px}
-#ranking{list-style:none;margin:0;padding:0}
-.rank-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:7px 0}
-.rank-row progress{grid-column:1/-1;width:100%;height:6px;accent-color:#936abb}
-.card{display:block;padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:white;color:inherit;text-decoration:none}
-.card:first-child{background:#ebe2f7;border-color:#decef0}
-.card:hover{border-color:#9c78ca}
-.card p{color:var(--muted);font-size:14px}
-.card .show{color:var(--accent);font-weight:650;font-size:13px}
-.card h2{font-size:18px;margin:3px 0 4px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-[role=tablist]{display:flex;gap:8px;margin-bottom:22px}
-[role=tab]{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;cursor:pointer}
-[role=tab][aria-selected=true]{background:var(--accent);color:white;border-color:var(--accent)}
-.workout-meta,#workout-status{color:var(--muted);font-size:14px;margin-bottom:12px}
-.workout-tables{display:grid;gap:8px}
-.workout-tables table{width:100%;background:white;border:1px solid var(--line);border-radius:14px;border-spacing:0;text-align:left}
-.workout-tables th,.workout-tables td{padding:6px 12px;width:50%}
-.workout-tables th{color:var(--muted);font-size:14px}
-.workout-tables caption{text-align:left;font-weight:650;padding:8px 0 5px}
-#workout-body dd{font-size:clamp(15px,3.8vw,26px)}
-.discovery{margin:22px 0;padding:18px;border-radius:15px;background:#e7efe8;color:#233e35}
-.discovery h2{font-size:21px;margin:0 0 5px}.discovery p{font-size:14px}
-#topics{display:flex;gap:7px;flex-wrap:wrap}#topics span{background:#fff;border-radius:20px;padding:4px 10px;margin-top:10px;font-size:14px}
+:root{color-scheme:light;--bg:#f3f3ed;--ink:#191c17;--muted:#555b52;--line:#d5d7ce;--accent:#425e15;--lime:#c8ff38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","PingFang SC",system-ui,sans-serif}main{width:min(720px,100% - 28px);margin:24px auto 60px}
+h1,h2,h3,p,figure{margin:0}header{background:#1c201a;color:white;border-radius:24px;padding:24px 22px 18px}h1{font-size:clamp(36px,8vw,58px);line-height:1.1;letter-spacing:-.045em}
+nav,.dates,.choices{display:flex;gap:8px;align-items:center}nav{margin-top:22px}nav a,.dates button,.choices button{white-space:nowrap;font:inherit;font-size:14px;font-weight:650;padding:8px 15px;border:1px solid var(--line);border-radius:24px;background:white;color:var(--ink);text-decoration:none;cursor:pointer}
+nav a[aria-current],button[aria-pressed=true]{background:var(--lime);border-color:var(--ink)}.dates{overflow-x:auto;padding:3px 2px 8px;margin-bottom:8px}.section-title{font-size:22px;margin:22px 0 10px}
+#episodes{display:grid;gap:8px}.card,.panel,.ranking,.metrics div{background:white;border:1px solid var(--line);border-radius:20px;padding:16px}.card{position:relative;display:block;color:inherit;text-decoration:none;padding-right:48px}.card:after{content:"↗";position:absolute;right:14px;top:16px;width:27px;text-align:center;border-radius:50%;background:var(--bg)}.card:hover{border-color:var(--accent)}.card:first-child{border-left:6px solid var(--lime)}.card h2{font-size:19px;line-height:1.35;margin:4px 0}.card p,.panel p,#workout-meta,.note{color:var(--muted);font-size:14px}.card .show{font-weight:750;color:var(--accent)}
+.discovery{margin:18px 0;background:#22271e;color:white;border-radius:20px;padding:18px}.discovery h2{font-size:20px}#topics span,.chip{display:inline-block;background:var(--lime);color:var(--ink);border-radius:16px;padding:3px 10px;font-size:13px;margin:8px 5px 0 0}
+.metrics,.pies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metrics{margin:0 0 10px}.metrics div{padding:12px}.metrics dt{font-size:13px}.metrics dd{margin:0;font-weight:750;font-size:clamp(20px,5vw,32px)}#ranking{padding:0;list-style:none}.rank-row{display:grid;grid-template-columns:1fr auto;margin:7px 0}.rank-row progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--accent)}
+.panel{margin-top:10px}.panel h2{font-size:20px}.panel h3{font-size:16px;margin-top:10px}.choices{margin:12px 0;flex-wrap:wrap}.chart{width:100%;height:auto;display:block}.chart text{font:11px system-ui;fill:#4a5047}.plot-scroll{overflow-x:auto}.pies{margin:12px 0;text-align:center}.pie{margin:4px auto;width:min(100%,110px);aspect-ratio:1;border-radius:50%;background:#d9dbd4}.pies figcaption{font-size:13px;font-weight:700}.pies small{display:block;font-size:11px}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}details{margin-top:9px;font-size:13px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:3px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}.advice{background:#e8f5cd}.advice a{color:var(--accent)}:focus-visible{outline:3px solid #627b14;outline-offset:2px}[hidden]{display:none!important}
 </style>
 <main>
-<header><h1>耳边档案</h1><p>每周五档小宇宙播客</p></header>
-<div role="tablist" aria-label="栏目">
-<button id="podcast-tab" type="button" role="tab" aria-controls="podcasts" aria-selected="true">小宇宙</button>
-<button id="workout-tab" type="button" role="tab" aria-controls="workouts" aria-selected="false" tabindex="-1">运动统计</button>
-</div>
-<div id="podcasts" role="tabpanel" aria-labelledby="podcast-tab" tabindex="0">
-<section aria-labelledby="recommendations-title">
+<header><h1>耳边档案</h1>
+<nav aria-label="栏目"><a id="podcast-tab" href="?view=podcasts" target="_blank">小宇宙 ↗</a><a id="workout-tab" href="?view=workouts" target="_blank">运动统计 ↗</a></nav></header>
+<div id="podcasts"><section aria-labelledby="recommendations-title">
 <h2 class="section-title" id="recommendations-title">本周推荐</h2>
-<div class="controls"><label for="week">往期推荐</label><select id="week" disabled></select></div>
+<div class="dates" id="week" role="group" aria-label="周报日期"></div>
 <p id="status" role="status"></p>
-<div id="episodes" role="region" tabindex="0" aria-label="推荐单集，可横向滚动"></div>
+<div id="episodes" role="region" aria-label="推荐单集"></div>
 </section>
 <section class="discovery" aria-labelledby="discovery-title">
 <h2 id="discovery-title">本周 New · 新兴趣</h2>
@@ -81,25 +41,14 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
 </div>
 </section>
 </div>
-<section id="workouts" role="tabpanel" aria-labelledby="workout-tab" tabindex="0" hidden>
-<div class="controls"><label for="workout-week">统计周</label><select id="workout-week" disabled></select></div>
-<p id="workout-meta" class="workout-meta"></p>
-<p id="workout-status" role="status"></p>
-<div id="workout-body" hidden>
-<dl class="metrics">
-<div><dt>活动消耗</dt><dd id="workout-energy"></dd></div>
-<div><dt>运动时间</dt><dd id="workout-duration"></dd></div>
-<div><dt>运动次数</dt><dd id="workout-count"></dd></div>
-</dl>
-<div class="workout-tables" id="workout-tables"></div>
-</div>
-</section>
+<section id="workouts" hidden><h2 class="section-title">运动周记</h2><p id="workout-meta"></p><p role="status" id="workout-status"></p><div id="charts"></div></section>
 </main>
 <script>
 const week = document.querySelector('#week');
 const status = document.querySelector('#status');
 const episodes = document.querySelector('#episodes');
 let editions = [];
+let selectedWeek;
 let request = 0;
 
 async function getJSON(path) {
@@ -131,7 +80,7 @@ function showInterests(date) {
   }
 }
 async function show() {
-  const date = editions.includes(week.value) ? week.value : editions[0];
+  const date = editions.includes(selectedWeek) ? selectedWeek : editions[0];
   if (!date) return;
   showInterests(date);
   const id = ++request;
@@ -175,10 +124,19 @@ async function initialize() {
       status.textContent = '暂无推荐。';
       return;
     }
-    week.replaceChildren(...editions.map(date => new Option(date, date)));
-    const selected = new URL(location.href).searchParams.get('week');
-    week.value = editions.includes(selected) ? selected : editions[0];
-    week.disabled = false;
+    const selected = new URLSearchParams(location.search).get('week');
+    selectedWeek = editions.includes(selected) ? selected : editions[0];
+    for (const date of editions) {
+      const button = document.createElement('button');
+      button.textContent = date;
+      button.setAttribute('aria-pressed', String(date === selectedWeek));
+      button.onclick = () => {
+        selectedWeek = date;
+        for (const child of week.children) child.setAttribute('aria-pressed', String(child === button));
+        show();
+      };
+      week.append(button);
+    }
     await show();
   } catch {
     status.textContent = '目录加载失败，请刷新页面。';
@@ -188,7 +146,7 @@ async function showStats() {
   try {
     const stats = await getJSON('./stats.json');
     weeklyInterests = stats.weekly_interests || {};
-    if (week.value) showInterests(week.value);
+    if (selectedWeek) showInterests(selectedWeek);
     const format = new Intl.NumberFormat('zh-CN');
     document.querySelector('#episode-count').textContent = format.format(stats.episodes);
     document.querySelector('#podcast-count').textContent = format.format(stats.podcasts);
@@ -211,14 +169,190 @@ async function showStats() {
     document.querySelector('#stats-body').hidden = false;
   } catch {
     weeklyInterests = null;
-    if (week.value) showInterests(week.value);
+    if (selectedWeek) showInterests(selectedWeek);
     document.querySelector('#stats-status').textContent = '统计暂时无法加载。';
   }
 }
 
-week.addEventListener('change', show);
-showStats();
-initialize();
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[target="_blank"]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  window.open(link.href, '_blank', 'noopener,noreferrer');
+});
+const sports = new URLSearchParams(location.search).get('view') === 'workouts';
+document.getElementById('workouts').hidden = !sports;
+document.getElementById('podcasts').hidden = sports;
+document.getElementById(sports ? 'workout-tab' : 'podcast-tab').setAttribute('aria-current','page');
+if (!sports) { showStats(); initialize(); }
 </script>
-<script src="./workouts.js" defer></script>
-</html>
+<script>
+const kinds = [
+  ['skatingSports','滑冰','#486229'], ['functionalStrengthTraining','健身','#a4d731'],
+  ['outdoorWalking','走路','#f99a70'], ['other','其他','#8296cc']
+];
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('zh-CN');
+function node(tag, parent, text, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function svgNode(parent, tag, attrs, label) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+  if (label != null) el.textContent = label;
+  parent.append(el);
+  return el;
+}
+function values(w,key) {
+  return kinds.map(([k]) => {
+    const a = w.activities[k];
+    if (!a || (k === 'outdoorWalking' && w.outdoorIncomplete && !a.count)) return null;
+    if (key === 'kcal' && a.count && a.missingEnergy === a.count) return null;
+    return Number.isFinite(a[key]) ? a[key] : null;
+  });
+}
+function total(vals) {
+  const known = vals.filter(v => v != null);
+  return known.length ? known.reduce((a,b)=>a+b,0) : null;
+}
+function panel(title) {
+  const el = node('section', document.querySelector('#charts'),null,'panel');
+  node('h2',el,title);
+  return el;
+}
+function detail(el, headings, rows) {
+  const box = node('details',el);
+  node('summary',box,'查看明细');
+  const table = node('table',box);
+  const header = table.createTHead().insertRow();
+  for (const name of headings) node('th',header,name).scope = 'col';
+  const body = table.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    node('th',tr,row[0]).scope = 'row';
+    for (const cell of row.slice(1)) node('td',tr,cell);
+  }
+}
+function legend(el) {
+  const wrap = node('div',el,null,'legend');
+  for (const [,label,color] of kinds) {
+    const tag = node('span',wrap);
+    node('i',tag,null,'dot').style.background = color;
+    tag.append(label);
+  }
+}
+function trend(weeks,field,title,unit,bars=false) {
+  const el = panel(title);
+  const series = weeks.map(w => {
+    const v = values(w,field);
+    const sum = total(v);
+    return bars ? v : [sum !== null && field === 'seconds' ? sum/60 : sum];
+  });
+  const width = Math.max(340,weeks.length*(bars?44:22));
+  const left=38,right=width-14,base=119,top=14;
+  const max=Math.max(1,...series.flat().filter(Number.isFinite));
+  const step=(right-left)/weeks.length;
+  const x=i=>left+(i+0.5)*step;
+  const y=v=>base-(base-top)*v/max;
+  node('p',el,'单位 · '+unit);
+  if (bars) legend(el);
+  const scroller=node('div',el,null,'plot-scroll');
+  const svg=svgNode(scroller,'svg',{viewBox:'0 0 '+width+' 145',role:'img','aria-label':title+'，逐周数据见明细',class:'chart'});
+  svg.style.minWidth=width+'px';
+  for (const tick of [...new Set([0,Math.round(max/2),Math.ceil(max)])]) {
+    svgNode(svg,'line',{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:'#dedfd7'});
+    svgNode(svg,'text',{x:left-4,y:y(tick)+4,'text-anchor':'end'},fmt(tick));
+  }
+  let prev;
+  series.forEach((vals,i)=>{
+    if (i===0 || i===weeks.length-1 || (i%Math.ceil(52/step)===0 && i<weeks.length-2))
+      svgNode(svg,'text',{x:x(i),y:139,'text-anchor':'middle'},weeks[i].start.slice(5));
+    vals.forEach((v,j)=>{
+      if (v == null) { if(!bars) prev=null; return; }
+      let mark;
+      if (bars) {
+        const w=step/6;
+        mark=svgNode(svg,'rect',{x:x(i)+(j-2)*w,y:y(v),width:w-1,height:base-y(v),fill:kinds[j][2]});
+      } else {
+        if (prev) svgNode(svg,'line',{x1:prev[0],y1:prev[1],x2:x(i),y2:y(v),stroke:'#527327','stroke-width':2.6});
+        mark=svgNode(svg,'circle',{cx:x(i),cy:y(v),r:3.4,fill:'#425d20'});
+        prev=[x(i),y(v)];
+      }
+      svgNode(mark,'title',{},weeks[i].start+' · '+(bars?kinds[j][1]+' ':'')+fmt(v)+' '+unit);
+    });
+  });
+  detail(el,['周一',...(bars?kinds.map(k=>k[1]):[unit])],series.map((v,i)=>[weeks[i].start,...v.map(fmt)]));
+}
+function distributions(all) {
+  const el=panel('运动热量分布');
+  legend(el);
+  const row=node('div',el,null,'pies');
+  const entries=[];
+  for (const [size,label] of [[1,'最近一周'],[4,'近四周'],[12,'近十二周']]) {
+    const subset=all.slice(-size);
+    const sums=kinds.map((_,i)=>total(subset.map(w=>values(w,'kcal')[i])));
+    const sum=total(sums);
+    const fig=node('figure',row);
+    node('figcaption',fig,label);
+    const pie=node('div',fig,null,'pie');
+    if (sum>0) {
+      let end=0;
+      const stops=[];
+      sums.forEach((v,i)=>{
+        if (!v) return;
+        const start=end;
+        end+=100*v/sum;
+        stops.push(kinds[i][2]+' '+start+'% '+end+'%');
+      });
+      pie.style.background='conic-gradient('+stops.join(',')+')';
+    }
+    node('small',fig,sum==null?'暂无数据':fmt(sum)+' kcal');
+    entries.push([label,...sums.map(v=>v==null?'—':fmt(v)+' kcal')]);
+  }
+  detail(el,['范围',...kinds.map(k=>k[1])],entries);
+}
+function advice() {
+  const el=panel('本周练习建议');
+  el.classList.add('advice');
+  node('h3',el,'滑冰 · 滑行接停步');
+  node('p',el,'热身时先做向前双脚滑行，再用熟悉的犁式停步收住。把注意力放在能否平稳减速。');
+  node('h3',el,'力量 · 给下次训练留一个重量基准');
+  node('p',el,'选一个熟悉的动作，从能以稳定姿势做 12–15 次的重量开始，记下动作、公斤数和次数。现有周报只记录时长与消耗。');
+  const sources=node('p',el);
+  for (const [name,url] of [['滑冰基础课程','https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf'],['力量训练参考','https://sportsmedicine.mayoclinic.org/news/weight-training-dos-and-donts-of-proper-technique/']]) {
+    const a=node('a',sources,name); a.href=url; a.target='_blank';sources.append('　');
+  }
+}
+async function loadSports() {
+  const status=document.querySelector('#workout-status');
+  status.textContent='正在加载…';
+  try {
+    const data=await getJSON('./workouts.json');
+    const all=data.weeks.slice().sort((a,b)=>a.start.localeCompare(b.start));
+    if (!all.length) {status.textContent='暂无运动记录。';return;}
+    document.querySelector('#workout-meta').textContent='记录截至 '+data.through+' · 每周一开始。仅合计已记录的运动；部分步行或热量可能缺失，「—」表示未采集。';
+    const container=document.querySelector('#charts');
+    const buttons=document.createElement('div'); buttons.className='choices';
+    container.before(buttons);
+    function draw(size) {
+      const weeks=all.slice(-size);
+      container.replaceChildren();
+      for(const b of buttons.children) b.setAttribute('aria-pressed',String(Number(b.value)===size));
+      trend(weeks,'kcal','每周活动消耗','kcal');
+      trend(weeks,'seconds','每周运动时间','分钟');
+      distributions(all);
+      trend(weeks,'count','每周运动次数','次',true);
+      advice();
+    }
+    for (const [size,label] of [[8,'近八周趋势'],[Infinity,'全部周次']]) {
+      const b=node('button',buttons,label);b.value=String(size);b.onclick=()=>draw(size);
+    }
+    draw(8);status.textContent='';
+  } catch {status.textContent='运动数据加载失败，请刷新重试。';}
+}
+if (sports) loadSports();
+
+</script></html>
